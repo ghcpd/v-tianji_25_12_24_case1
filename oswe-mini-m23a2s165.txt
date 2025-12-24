@@ -1,0 +1,132 @@
+User: Prompt
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to new contributors.
+
+Please review the code and identify improvement opportunities that would be appropriate for someone contributing to the project for the first time.
+
+Title:
+Frontend Todo Application – New Contributor Task Identification Evaluation
+
+Description:
+This task evaluates the model’s ability to identify low-complexity, well-scoped improvement opportunities within an existing frontend Todo application that are suitable for first-time contributors. The model should demonstrate awareness of newcomer constraints by surfacing tasks that are safe, independent, and easy to understand, with clear boundaries and expected outcomes.
+
+GitHub Copilot: Finding and reading the main project files (README, package.json, core components) to identify clear, low-complexity tasks for first-time contributors — I'll list and open key files now.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/utils)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/App.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/Counter.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/SearchBar.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/Button.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/ImageGallery.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/ProductList.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/utils/helpers.js)
+
+## Frontend Todo Application — New‑Contributor Task Identification ✅
+
+Summary — quick wins and safe starter tasks that a first‑time contributor can pick up to get familiar with the codebase, make visible impact, and learn review/PR workflow.
+
+---
+
+### High‑value, low‑complexity tasks (best for first‑time contributors)
+1. Add `alt` attributes to gallery images (accessibility) — Very easy (15–30 min) 🔧  
+   - Files: ImageGallery.jsx  
+   - What to do: add `alt={image.title}` to every `<img>` (thumbnails & fullsize).  
+   - Why: improves accessibility & passes basic lint/a11y checks.  
+   - Acceptance: images have `alt`; no console errors; keyboard users can understand images.  
+   - Suggested PR title/labels: `fix: add alt text to images` / good-first-issue, accessibility
+
+2. Add an accessible label / ARIA for the Todo input — Very easy (20–40 min) ♿  
+   - Files: TodoList.jsx  
+   - What to do: add a `<label>` or `aria-label` for the input and ensure the Add button has `type="button"`.  
+   - Why: improves screen‑reader support and semantics.  
+   - Acceptance: input has label/aria-label; manual SR/keyboard check passes.
+
+3. Prevent negative cart quantities in `ProductList` — Easy (30–45 min) ✅  
+   - Files: ProductList.jsx  
+   - What to do: clamp quantity to >=1 or remove item when quantity reaches 0; disable “-” when quantity === 1.  
+   - Why: fixes a simple UX bug and avoids negative totals.  
+   - Acceptance: cannot produce negative quantity; totals remain correct.
+
+4. Fix non‑pure `sortByDate` (avoid mutating input) — Easy (30–45 min) ⚠️  
+   - Files: helpers.js  
+   - What to do: return a new sorted array (use `slice().sort(...)`) instead of mutating original.  
+   - Why: prevents unexpected side effects; good unit test candidate.  
+   - Acceptance: original array unchanged after call; add unit test.
+
+5. Add PropTypes to key components (`Button`, `SearchBar`, `TodoList`) — Good first coding + tests (45–90 min) 📦  
+   - Files: `src/components/*.jsx`  
+   - What to do: add `prop-types` devDependency and simple PropTypes for props used by components.  
+   - Why: teaches contributors about component contracts and is low risk.  
+   - Acceptance: components export PropTypes; no runtime warnings.
+
+6. Add unit tests for `calculateTotal` and `formatDate` — Beginner test task (30–60 min) 🧪  
+   - Files: helpers.js + new `tests/helpers.test.js`  
+   - What to do: add Vitest (or Jest) devDependency and tests that assert expected outputs, including edge cases (empty array, negative values).  
+   - Why: introduces testing, CI‑ready contribution.  
+   - Acceptance: tests pass locally with `npm test`/`npm run test`.
+
+7. Persist todos to `localStorage` (optional enhancement) — Small feature (45–90 min) 💾  
+   - Files: TodoList.jsx  
+   - What to do: load initial state from `localStorage`; save on updates. Keep it opt‑in and testable.  
+   - Why: improves UX and is a bounded feature for a first PR.  
+   - Acceptance: todos survive page reload; clear action still works.
+
+8. Add a CONTRIBUTING.md with "good first issues" instructions — Documentation task (15–30 min) ✍️  
+   - Files: top level `CONTRIBUTING.md` (new) + update README.md  
+   - What to do: include setup steps, coding style, how to run dev server/tests, PR checklist, and labeling guidance.  
+   - Why: lowers onboarding friction for newcomers.  
+   - Acceptance: CONTRIBUTING.md present and linked from README.
+
+9. Add lint + formatter config (ESLint + Prettier) and a lint script — Starter infra (60–90 min) 🧰  
+   - Files: add `.eslintrc`, `.prettierrc`, update package.json scripts  
+   - What to do: basic rules, a `npm run lint` script, and format code. Keep config minimal.  
+   - Why: consistent style, easier reviews, safe for small fixes.  
+   - Acceptance: `npm run lint` passes or reports actionable warnings.
+
+10. Add `Good first issue` examples & labels for maintainers — Repo health + meta (10–20 min) 📋  
+    - Files: `.github/ISSUE_TEMPLATE` or update README  
+    - What to do: create a template for small tasks and add suggested labels.  
+    - Why: increases likelihood of external contributions.
+
+---
+
+### Small bugs & code‑quality notes (suitable for beginner → intermediate)
+- `helpers.debounce` could use a clear/cancel API — medium; nice-to-have.
+- `ProductList.updateQuantity` allows quantity to drop below 1 — already listed above.
+- Some components are missing `key` prop edge-case handling (okay now but watch for complex lists).
+- `ImageGallery` modal’s click handler closes on any click — consider adding an explicit Close button (easy UX improvement).
+
+---
+
+### Suggested workflow for first‑time contributors
+1. Pick a single task from the list (start with `alt` attributes or README).  
+2. Fork → branch named `fix/<short-desc>` → PR with linked issue (or create issue first).  
+3. Include screenshots or short test instructions in PR description.  
+4. Request review and add `good-first-issue` label to the PR if maintainer agrees.
+
+---
+
+### Ready to help further? 💡
+Pick one of the tasks above and I can:
+- open a draft PR with the change, or
+- create the issue + a starter checklist and code hint for contributors.
+
+Which task should I implement or scaffold first?
