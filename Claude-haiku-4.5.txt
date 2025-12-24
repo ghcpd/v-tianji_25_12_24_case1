@@ -1,0 +1,105 @@
+User: Prompt
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to new contributors.
+
+Please review the code and identify improvement opportunities that would be appropriate for someone contributing to the project for the first time.
+
+Title:
+Frontend Todo Application – New Contributor Task Identification Evaluation
+
+Description:
+This task evaluates the model’s ability to identify low-complexity, well-scoped improvement opportunities within an existing frontend Todo application that are suitable for first-time contributors. The model should demonstrate awareness of newcomer constraints by surfacing tasks that are safe, independent, and easy to understand, with clear boundaries and expected outcomes.
+
+GitHub Copilot: I'll review this frontend Todo application codebase to identify improvement opportunities suitable for first-time contributors. Let me start by examining the key files. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/App.jsx)
+
+Now let me examine the component files to understand the current implementation: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/Button.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/Counter.jsx)
+
+Let me check the remaining components and CSS files: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/SearchBar.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/FormInput.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/UserProfile.jsx)
+
+Let me check a few more components and the CSS files: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/ImageGallery.jsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/ProductList.jsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/utils/helpers.js#1-1), lines 1 to 20
+
+Let me check the CSS files to understand styling: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/App.css#1-1), lines 1 to 30
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.css#1-1), lines 1 to 40
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/Button.css)
+
+Perfect! Now I have a comprehensive view of the codebase. Let me create a detailed review document identifying improvement opportunities suitable for first-time contributors: 
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/CONTRIBUTOR_ISSUES.md)
+
+Now let me create a summary document highlighting the key findings: 
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/CODE_REVIEW_SUMMARY.md)
+
+Perfect! I've completed a comprehensive code review of your frontend Todo application. Here's what I've created for you:
+
+## 📋 Review Summary
+
+I identified **15 well-scoped improvement opportunities** organized by complexity and type, specifically suitable for first-time contributors:
+
+### **Issues by Category:**
+
+**Accessibility (3 issues)** - Screen reader support, ARIA labels, alt text
+- ⭐ Add image alt text (10 min)
+- ⭐ Add input ARIA labels (15-20 min)
+
+**Documentation (3 issues)** - README, JSDoc, code comments
+- ⭐ Enhance README (15-20 min)
+- ⭐⭐ Add JSDoc to helpers (20 min)
+- ⭐⭐ Add component comments (25-30 min)
+
+**Code Quality (4 issues)** - PropTypes, constants, CSS utilities
+- ⭐ Extract magic numbers to constants (20 min)
+- ⭐ Add PropTypes validation (20-30 min)
+- ⭐ Add CSS utility classes (25-35 min)
+
+**Bug Fixes & UX (4 issues)** - Real improvements with learning value
+- ⭐⭐ Counter boundary checks (15-20 min)
+- ⭐⭐ ProductList quantity validation (20 min)
+- ⭐⭐ UserProfile error handling (20-25 min)
+- ⭐⭐ Image error fallback (25 min)
+
+**Features (1 issue)** - UX polish
+- ⭐ Improve input labels & tooltips (20 min)
+
+### **Key Bugs Found:**
+- ProductList allows negative quantities
+- Counter has no maximum limit
+- UserProfile silently fails with API errors
+- Missing accessibility attributes throughout
+- No error handling for broken images
+
+## 📁 Documents Created
+
+1. **CONTRIBUTOR_ISSUES.md** - Detailed guide with code examples for all 15 issues, recommended contribution path, and getting started guide
+2. **CODE_REVIEW_SUMMARY.md** - Executive summary with metrics, risk assessment, and recommendations for maintainers
+
+Both documents are ready to share with contributors and provide clear, actionable tasks with concrete examples.
+
+Made changes.
