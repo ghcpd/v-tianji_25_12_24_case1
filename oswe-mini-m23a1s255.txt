@@ -1,0 +1,171 @@
+User: Prompt
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to new contributors.
+
+Please review the code and identify improvement opportunities that would be appropriate for someone contributing to the project for the first time.
+
+Title:
+Frontend Todo Application – New Contributor Task Identification Evaluation
+
+Description:
+This task evaluates the model’s ability to identify low-complexity, well-scoped improvement opportunities within an existing frontend Todo application that are suitable for first-time contributors. The model should demonstrate awareness of newcomer constraints by surfacing tasks that are safe, independent, and easy to understand, with clear boundaries and expected outcomes.
+
+GitHub Copilot: Status update: I'll read the repository root files and the app entry points to get high-level context and dependencies — next I'll scan core UI components in a second batch.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/App.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/main.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/index.html)
+
+Next action: I'll scan the Todo-related components and shared helpers to find easy, well-scoped contribution opportunities.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.css)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/FormInput.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/FormInput.css)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/utils/helpers.js)
+
+## Frontend Todo Application — New‑Contributor Task Evaluation ✅
+
+Summary
+- Short finding: the app is small, well-structured, and contains many safe, self‑contained places for first-time contributors (UI, accessibility, docs, tiny feature additions, tests).  
+- Next action: below are prioritized, bite‑sized tasks (with exact files, acceptance criteria, time estimates and starter hints) you can add as "good first issues".
+
+---
+
+## How I reviewed
+- Scanned: README.md, package.json, App.jsx, main.jsx, index.html, TodoList.jsx, FormInput.jsx, helpers.js to identify low-risk contribution points.
+
+---
+
+## Top recommended newcomer-friendly tasks (prioritized) 🟢
+
+1) Accessibility fixes for `TodoList` (very easy — 15–30m) 🔧
+- Why: improves keyboard & screen‑reader usability; tiny, safe changes.
+- Files: TodoList.jsx, TodoList.css
+- What to do:
+  - Add `type="button"` to non-form buttons.
+  - Add `aria-label` to the delete buttons (e.g., `aria-label={\`Delete ${todo.text}\`}`).
+  - Associate checkbox and text using a `<label>` or `aria-labelledby`.
+  - Add `:focus-visible` CSS for keyboard focus.
+- Acceptance criteria:
+  - Buttons explicitly use `type="button"`.
+  - Each interactive control has an accessible name.
+  - Keyboard focus is visible.
+- Starter patch (one-line examples to add in `TodoList.jsx`):
+  - Change `<button onClick={addTodo}>Add</button>` → `<button type="button" onClick={addTodo}>Add</button>`
+  - Change delete button → `<button type="button" aria-label={\`Delete ${todo.text}\`} onClick={() => deleteTodo(todo.id)}>Delete</button>`
+
+2) Persist todos to localStorage (easy — 30–60m) 💾
+- Why: small feature, isolated, good for learning React hooks & state.
+- Files: TodoList.jsx
+- What to do:
+  - Initialize state from `localStorage`.
+  - Add `useEffect` to save `todos` on change.
+- Acceptance criteria:
+  - Todos remain after page reload.
+  - Existing behavior (add/toggle/delete) unchanged.
+- Starter snippet:
+  - Initialize: `const [todos, setTodos] = useState(() => JSON.parse(localStorage.getItem('todos') || '[]'))`
+  - Persist: `useEffect(() => localStorage.setItem('todos', JSON.stringify(todos)), [todos])`
+
+3) Replace raw input with `FormInput` or make `FormInput` controllable (easy–medium — 45–90m) ♻️
+- Why: demonstrates component reuse and fixes duplication.
+- Files: TodoList.jsx, FormInput.jsx
+- Task options:
+  - A) Update `FormInput` to accept `value`, `onChange`, `onKeyDown` props (small change) and swap it into `TodoList`.
+  - B) Simpler: refactor `FormInput` to export uncontrolled fallback API and add docs/example in README.
+- Acceptance criteria:
+  - `TodoList` uses `FormInput` with same UX.
+  - `FormInput` props documented in README or code comments.
+- Starter hint: add `value` and `onChange` props to `FormInput` and forward to `<input ... />`.
+
+4) Add a small unit test for `formatDate` (very easy — 20–40m)
+- Why: low barrier to writing tests; safe change in `utils`.
+- Files: add `src/utils/helpers.test.js`; update package.json scripts + devDeps (suggest Vitest).
+- Acceptance criteria:
+  - `formatDate` has at least 2 unit tests (different dates/timezones).
+  - `npm run test` runs and passes locally/CI.
+- Starter test (Vitest):
+  - expect(formatDate('2025-12-24T12:00:00Z')).toBe('2025-12-24')
+
+5) Improve README with contributor instructions + “good first issues” section (very easy — 30–60m) 📝
+- Why: onboarding friction reduction — no code risk.
+- Files: README.md (add `CONTRIBUTING.md` optional)
+- What to add:
+  - Short project description, run instructions, how to open a PR, how to run tests, list of starter issues.
+- Acceptance criteria:
+  - README has a "Contributing" section with exact commands and a link to at least 3 labeled issues.
+
+6) Add PropTypes to simple components (very easy — 30–45m)
+- Why: lowers cognitive load for newcomers and documents expected props.
+- Files: Button.jsx, FormInput.jsx, SearchBar.jsx
+- Acceptance criteria:
+  - PropTypes added and devDependency `prop-types` added to package.json.
+
+7) Small UI/UX polish: show todo creation date using `formatDate` (easy — 30–45m) ✨
+- Why: uses existing utility and teaches connecting util → UI.
+- Files: TodoList.jsx, helpers.js
+- Acceptance criteria:
+  - New todos get `createdAt: Date.now()`; each item displays a formatted date.
+
+8) Add simple CI that runs lint & tests (medium — 1–2 hours)
+- Why: ensures PRs remain green; good first PR can add a single workflow file.
+- Files: `.github/workflows/ci.yml`, package.json
+- Acceptance criteria:
+  - Workflow runs on PR and executes `npm ci && npm run test`.
+
+9) Add a tiny interactive enhancement: "Clear completed" button (easy — 30–45m)
+- Files: TodoList.jsx, TodoList.css
+- Acceptance criteria:
+  - Button removes completed todos and shows an undo toast (undo optional).
+
+10) Add ESLint/Prettier config + npm scripts (medium — 1–2 hours)
+- Why: standardizes style; good project-maintenance task.
+- Files: `.eslintrc`, `.prettierrc`, package.json
+- Acceptance criteria:
+  - `npm run lint` passes on current code (or documents simple fixes).
+
+---
+
+## Example "good first issue" (ready to paste) 🐣
+Title: accessibility: add aria-labels and explicit button types in `TodoList`
+Body:
+- Goal: Improve screen-reader & keyboard support in TodoList.jsx.
+- Changes:
+  - Add `type="button"` to the Add/Delete buttons.
+  - Add `aria-label` to delete buttons (e.g., "Delete Buy milk").
+  - Ensure checkbox and label are associated.
+- Acceptance criteria: (list from task #1)
+- Suggested PR title: fix(todo): improve accessibility in TodoList
+- Estimated time: 30 mins
+
+---
+
+## Low-risk starter code pointers (where to edit)
+- Add button types & aria-labels: TodoList.jsx (around the Add/Delete button lines).
+- Persist to localStorage: top of TodoList.jsx where `useState` is declared + add `useEffect`.
+- Unit test for `formatDate`: create `src/utils/helpers.test.js`; update package.json with `"test": "vitest"`.
+
+---
+
+## Risks / blockers ⚠️
+- Adding tests requires adding a test runner (Vitest/Jest) — small dependency change and CI update.
+- Refactors that change public component props (like `FormInput`) should be documented and covered by a small test.
+
+---
+
+## Recommended next steps (pick one) ▶️
+1. I can open a PR for the **accessibility fixes** (smallest, fastest win).  
+2. I can implement **localStorage persistence** + test.  
+3. I can create a **README + CONTRIBUTING.md** PR and add 3 starter issues.
+
+Which task should I implement for you? If you want, I can open the PR and include a clear description, tests (where applicable), and a short dev checklist.
