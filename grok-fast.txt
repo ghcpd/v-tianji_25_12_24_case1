@@ -1,0 +1,60 @@
+User: Prompt
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to new contributors.
+
+Please review the code and identify improvement opportunities that would be appropriate for someone contributing to the project for the first time.
+
+Title:
+Frontend Todo Application – New Contributor Task Identification Evaluation
+
+Description:
+This task evaluates the model’s ability to identify low-complexity, well-scoped improvement opportunities within an existing frontend Todo application that are suitable for first-time contributors. The model should demonstrate awareness of newcomer constraints by surfacing tasks that are safe, independent, and easy to understand, with clear boundaries and expected outcomes.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.jsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.jsx#51-51), lines 51 to 66
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.css)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/App.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/package.json)
+
+Searched for files matching `**/*.test.*`, no matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/utils/helpers.js)
+
+Based on my review of the frontend Todo application codebase, I've identified several low-complexity, well-scoped improvement opportunities that would be suitable for first-time contributors. These tasks are independent, have clear boundaries, and focus on safe enhancements like documentation, accessibility, and minor feature additions without requiring deep architectural changes. I've prioritized tasks that align with newcomer constraints: they involve minimal dependencies, clear expected outcomes, and opportunities to learn common frontend practices.
+
+### Code Quality and Documentation Improvements
+1. **Add JSDoc Comments to TodoList Component Functions**  
+   The TodoList.jsx file lacks comments explaining the purpose and behavior of functions like `addTodo`, `toggleTodo`, and `deleteTodo`. A new contributor could add descriptive JSDoc comments (e.g., `@param` and `@returns`) to each function. This is a safe, isolated task that improves code readability without changing functionality. Expected outcome: All functions in TodoList.jsx have clear JSDoc documentation.
+
+2. **Enhance README.md with Usage Instructions and Component Overview**  
+   The current README.md only covers basic setup. A contributor could expand it to include a brief description of the app, how to run it, and an overview of key components (e.g., "The TodoList component allows users to add, toggle, and delete todos"). This task involves editing a single file and requires no code changes. Expected outcome: README.md provides clear guidance for developers and users.
+
+### Accessibility and User Experience Enhancements
+3. **Add ARIA Labels and Keyboard Navigation to TodoList**  
+   The TodoList lacks accessibility features like `aria-label` attributes on buttons and inputs, or keyboard support for toggling/deleting todos (e.g., using arrow keys or Tab). A contributor could add these attributes and event handlers for better screen reader and keyboard support. This is a focused UI improvement with no impact on core logic. Expected outcome: TodoList is more accessible, with proper ARIA labels and keyboard navigation.
+
+4. **Improve CSS Styling with Hover Effects and Better Visual Feedback**  
+   The TodoList.css is functional but basic. A contributor could add subtle hover effects (e.g., button color changes on hover) and improve visual states (e.g., a different background for completed items). This task is purely CSS-based and isolated to one file. Expected outcome: Enhanced visual polish without altering layout or functionality.
+
+### Feature Additions (Low-Complexity)
+5. **Add a "Clear All Completed" Button**  
+   Extend the TodoList to include a button that removes all completed todos. This builds on existing `deleteTodo` logic and can be added as a new button in the stats section. No new state management is needed. Expected outcome: Users can bulk-delete completed items, improving usability.
+
+6. **Add Input Validation to Prevent Empty Todos**  
+   Currently, users can add empty todos if they press Enter or click Add without text. A contributor could add a check in `addTodo` to trim input and show an alert or disable the button if empty. This is a small logic tweak with clear success criteria. Expected outcome: Empty todos are prevented, with user feedback.
+
+7. **Add Local Storage Persistence for Todos**  
+   Todos are lost on page refresh. A contributor could use `localStorage` to save/load the todos array in `useEffect` hooks. This involves adding 2-3 lines of code and is a common beginner-friendly feature. Expected outcome: Todos persist across sessions.
+
+### Testing and Tooling Setup
+8. **Add Basic Unit Tests for TodoList Component**  
+   No tests exist. A contributor could set up Jest and React Testing Library (adding them to package.json), then write simple tests for `addTodo` and `toggleTodo` (e.g., checking state updates). This introduces testing basics without complex scenarios. Expected outcome: A new test file with 2-3 passing tests, plus updated scripts in package.json.
+
+These opportunities are designed to be "good first issues": they require understanding the existing code, making targeted changes, and testing locally. Each can be completed in 1-2 hours, with minimal risk of breaking the app. Contributors would benefit from learning React hooks, CSS, accessibility standards, and basic testing. If implemented, they would make the codebase more maintainable and welcoming for future newcomers.
