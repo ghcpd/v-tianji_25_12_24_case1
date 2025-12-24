@@ -1,0 +1,192 @@
+User: Prompt
+You are reviewing an existing frontend Todo application codebase as a project maintainer who wants to make the repository more welcoming to new contributors.
+
+Please review the code and identify improvement opportunities that would be appropriate for someone contributing to the project for the first time.
+
+Title:
+Frontend Todo Application – New Contributor Task Identification Evaluation
+
+Description:
+This task evaluates the model’s ability to identify low-complexity, well-scoped improvement opportunities within an existing frontend Todo application that are suitable for first-time contributors. The model should demonstrate awareness of newcomer constraints by surfacing tasks that are safe, independent, and easy to understand, with clear boundaries and expected outcomes.
+
+GitHub Copilot: Proceeding to scan the repository for patterns and files that suggest good first-contribution opportunities (TODOs, missing tests, accessibility, docs).
+
+Searched for regex `TODO|FIXME|propTypes|PropTypes|aria-|accessibility|test\(|jest|vitest|eslint|prettier|license|CONTRIBUTING|good first|good-first`, 20 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/TodoList.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/Button.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/Button.css)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/App.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/ImageGallery.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/SearchBar.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/components/ProductList.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_24_case1/src/utils/helpers.js)
+
+Perfect! I found several low-risk opportunities across UI, accessibility, docs, and small bugfixes; next I'll formalize them into a prioritized list with steps and time estimates.
+
+Created 5 todos
+
+## Frontend Todo Application — New Contributor Task Identification Evaluation ✅
+
+Summary
+- I inspected the project and found **multiple safe, well-scoped tasks** suitable for first-time contributors: documentation improvements, accessibility fixes, small bug fixes, and test additions.  
+- Below is a prioritized list of candidate tasks with: goal, why it’s a good first issue, concrete steps, files to change, estimated difficulty/time, and suggested labels.
+
+---
+
+## Quick findings (high level) ✨
+- Minimal docs: README.md is tiny and **no CONTRIBUTING.md, issue templates, or PR guidance**. (Good first change: docs + “good first issue” guidance.)
+- Accessibility issues in components: missing `alt` on images, missing form labels/aria on inputs, unlabeled buttons / modal accessibility.
+- Missing tests: no test setup or test scripts in package.json.
+- Small, safe bugs / improvements: immutable sort in helpers.js, cart quantity guards in `ProductList`, persist todos to `localStorage` in `TodoList`, minor UI/semantics (use `<form>` + `<label>`).
+- No lint/format or CI scripts — adding these is helpful but slightly bigger; still good as follow-ups.
+
+---
+
+## Prioritized starter tasks (ordered by safety and onboarding suitability)
+
+1) Improve README and add CONTRIBUTING.md (very easy, 15–30 min) ✅
+- Why: Low-risk, familiarizes new contributors with the repo, increases friendliness.
+- What to do:
+  - Expand README.md with project purpose, local dev steps (`npm install`, `npm run dev`), how to test (if tests are added later), and how to open a PR.
+  - Add `CONTRIBUTING.md` with a short "how to make a small fix" guide (branch naming, run dev, create PR), and a "good first issue" section.
+- Files: README.md, add `CONTRIBUTING.md`.
+- Labels: `documentation`, `good first issue`.
+
+2) Add ISSUE_TEMPLATE and PR_TEMPLATE (easy, 30–45 min) ✅
+- Why: Low overhead, helps new contributors provide the right info.
+- What to do:
+  - Add `.github/ISSUE_TEMPLATE/bug_report.md` and `feature_request.md`.
+  - Add `.github/PULL_REQUEST_TEMPLATE.md` with checklist (e.g., "I ran the dev server", "Added/updated tests if applicable").
+- Files: `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md`.
+- Labels: `documentation`, `good first issue`.
+
+3) Accessibility fixes — add `alt` attributes and aria labels (easy, 30–60 min) ✅
+- Why: Small, safe, focused changes with visible outcomes and clear tests (a11y).
+- Example tasks:
+  - Add `alt` attributes to images in ImageGallery.jsx using `image.title`.
+  - Add `aria-label` or `<label>` for the search `<input>` in SearchBar.jsx.
+  - Add `aria-label` to gallery nav buttons and give the modal a `role="dialog"`.
+- Files: ImageGallery.jsx, SearchBar.jsx.
+- Labels: `accessibility`, `good first issue`.
+- Expected outcome: Improved screen-reader friendliness, no behavior changes.
+
+4) Add label for Todo input and make it a real `<form>` (easy, 30–45 min)
+- Why: Small semantic improvement and keyboard accessibility (Enter already works, but using <form> makes it more standard).
+- What to do:
+  - Refactor TodoList.jsx input/buttons into a `<form>` with `<label>` (visually hidden or visible).
+  - Ensure `onSubmit` calls `addTodo` and prevent page reload.
+- Files: TodoList.jsx.
+- Labels: `accessibility`, `good first issue`.
+
+5) Small bugfix: make `sortByDate` non-mutating (easy, 20–40 min)
+- Why: `Array.prototype.sort` mutates; fixing is trivial and prevents accidental side effects.
+- What to do:
+  - Change `sortByDate` to return `[...items].sort(...)`.
+- Files: helpers.js.
+- Labels: `bug`, `good first issue`.
+
+6) Small bugfix: prevent negative cart quantities and respect stock (easy, 30–60 min)
+- Why: Bound checks in ProductList.jsx are simple and well-scoped.
+- What to do:
+  - Ensure `updateQuantity` never reduces quantity below 1; disable decrement when quantity === 1 or change to remove.
+  - When adding to cart, prevent quantity from exceeding `product.stock`.
+- Files: ProductList.jsx.
+- Labels: `bug`, `good first issue`.
+
+7) Persist todos to localStorage (medium, 1–2 hours) 👍
+- Why: Useful UX improvement and small in scope—great for first PR with a tiny feature.
+- What to do:
+  - Load saved todos from `localStorage` on mount.
+  - Save todos to `localStorage` on change (`useEffect`).
+  - Ensure tests / manual steps are documented.
+- Files: TodoList.jsx.
+- Labels: `enhancement`, `good first issue`.
+
+8) Add basic unit tests for `TodoList` (medium, 1–3 hours)
+- Why: Tests provide clear acceptance criteria and are safe to implement in small increments.
+- What to do:
+  - Add test tooling (Vitest + React Testing Library) or use Jest if preferred.
+  - Add a test for: adding a todo, toggling completed, deleting a todo.
+  - Add script to package.json (e.g., `test`).
+- Files: new `vitest.config.js` or `setupTests`, `src/components/TodoList.test.jsx`.
+- Labels: `tests`, `good first issue`.
+
+9) Add ESLint + Prettier config and npm scripts (medium, 1–2 hours)
+- Why: Enforces style and reduces churn in PRs. Might be slightly larger due to style choices.
+- What to do:
+  - Add `.eslintrc`, `.prettierrc`, and install dev deps; add `lint` script.
+  - Optionally add `husky` pre-commit hook for linting.
+- Files: repo root config files, package.json scripts.
+- Labels: `maintenance`, `medium`.
+
+10) Create one or two sample “good first issues” on GitHub from the above (very easy) ✅
+- Why: Makes onboarding immediate—new contributors can pick from clear steps.
+- What to do:
+  - Draft issues for (a) add alt tags to images, (b) make `sortByDate` non-mutating, (c) add CONTRIBUTING.md.
+
+---
+
+## Example issue description (template you can copy) 🧾
+Title: Add `alt` attributes to images in ImageGallery (good first issue)
+
+Body:
+- **What**: Add meaningful `alt` attributes to images rendered in ImageGallery.jsx using the existing `title` field.
+- **Why**: Improve accessibility for screen reader users.
+- **How**:
+  1. In ImageGallery.jsx, change `<img src={image.url} />` to `<img src={image.url} alt={image.title} />`.
+  2. Add tests (optional) / verify no UI regressions by running `npm run dev`.
+- **Estimate**: 30 min
+- **Labels**: `good first issue`, `accessibility`, `easy`
+
+---
+
+## Suggested onboarding docs content (short snippets) 📚
+- CONTRIBUTING.md: steps to clone, install, run dev, tests; how to format commits; description of labels and how to find “good first issue”.
+- Add a short “How to run tests” section in README once tests exist.
+
+---
+
+## Small code examples (two minimal PR suggestions)
+- Fix `sortByDate` in helpers.js:
+  Replace:
+  ```
+  return items.sort((a, b) => { ... })
+  ```
+  With:
+  ```
+  return [...items].sort((a, b) => { ... })
+  ```
+- Add `alt` to `ImageGallery` images:
+  Replace:
+  ```
+  <img key={image.id} src={image.url} .../>
+  ```
+  With:
+  ```
+  <img key={image.id} src={image.url} alt={image.title} .../>
+  ```
+
+---
+
+## Next steps I can take for you (pick one) 🔧
+- (A) Draft example issues in `.md` files or as GitHub issue bodies (I can produce full text for a set of 5 issues).  
+- (B) Implement 1–2 small fixes (e.g., `alt` attributes + `sortByDate` fix) and open PRs here as samples.  
+- (C) Create CONTRIBUTING.md and issue/PR templates and add them to the repository.
+
+Which option would you like me to do next?
+
+---
+
+Thanks — I'm ready to (A) write the issues, (B) implement small PRs, or (C) add docs/templates.
